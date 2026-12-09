@@ -76,7 +76,7 @@ namespace GoF2Remake.Flight
         /// <summary>Remake-only tractor beam attributes (Modding.ItemStats "tractorTargets" / "tractorRange").</summary>
         public const int TractorTargetsAttr = 122, TractorRangeAttr = 123, MaxTractorTargets = 8, TractorColorAttr = 136, TractorNoLockAttr = 137;
         public const float DefaultTractorRangeUnits = 30000f;
-        public const int TractorPullSpeedAttr = 205, DefaultTractorPullSpeed = 500;
+        public const int TractorPullSpeedAttr = Modding.ItemStats.TractorPullSpeedAttr, DefaultTractorPullSpeed = 500;
 
         public bool HasScanner { get; private set; }
         /// <summary>Remake mods: the scanner names a locked ship's hull on the plate (attr 140 "scanShip").</summary>
