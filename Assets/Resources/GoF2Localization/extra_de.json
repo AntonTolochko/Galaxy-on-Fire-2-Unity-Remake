@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "Strahlenanzahl",
+  "statTractorAutoRange": "Automatische Sammelreichweite",
   "sectionSoundVoice": "Sprachchat",
   "voiceChatVolumeHelp": "Wie laut die Stimmen der anderen Piloten sind.",
   "voiceMicVolumeHelp": "Wie laut deine eigene Stimme bei den anderen Piloten ankommt.",

@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "Numero di raggi",
+  "statTractorAutoRange": "Portata raccolta automatica",
   "sectionSoundVoice": "Chat vocale",
   "voiceChatVolumeHelp": "Quanto sono forti le voci degli altri piloti.",
   "voiceMicVolumeHelp": "Quanto forte la tua voce arriva agli altri piloti.",

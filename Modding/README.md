@@ -716,6 +716,11 @@ costs twice the Khador Drive's cells (the Khador Drive shows 1).
 
 ### Multi-grab tractor beams
 
+Item details show the maximum simultaneous **Beam count**. Standard tractor beams show **Range** as ∞ because
+they have no tractor-specific distance cap. Multi-grab and no-lock beams show **Auto-collect range**, the distance
+used when a beam picks a container on its own. This distance does not limit the normal salvage lock or the
+Kingfisher's and Octopus's original automatic targeting.
+
 A tractor beam (an item based on one of the tractor beams, 68 to 70 or 194) with `"tractorTargets": 2` or more pulls that
 many containers at once. The first beam works as always: the scanner's salvage lock on a container in the crosshair (or a
 disabled ship's cargo, or the Kingfisher's / Octopus' automatic pick, `tractorAuto`). The others reach out by themselves,

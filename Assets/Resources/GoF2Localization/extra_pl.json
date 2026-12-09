@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "Liczba wiązek",
+  "statTractorAutoRange": "Zasięg autozbierania",
   "sectionSoundVoice": "Czat głosowy",
   "voiceChatVolumeHelp": "Jak głośno brzmią głosy innych pilotów.",
   "voiceMicVolumeHelp": "Jak głośno twój głos dociera do innych pilotów.",

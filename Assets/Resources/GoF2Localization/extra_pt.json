@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "Número de feixes",
+  "statTractorAutoRange": "Alcance da coleta automática",
   "sectionSoundVoice": "Chat de voz",
   "voiceChatVolumeHelp": "O volume das vozes dos outros pilotos.",
   "voiceMicVolumeHelp": "O volume com que sua própria voz chega aos outros pilotos.",

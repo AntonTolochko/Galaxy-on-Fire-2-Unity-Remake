@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "Aantal stralen",
+  "statTractorAutoRange": "Automatisch verzamelbereik",
   "sectionSoundVoice": "Spraakchat",
   "voiceChatVolumeHelp": "Hoe luid de stemmen van de andere piloten zijn.",
   "voiceMicVolumeHelp": "Hoe luid je eigen stem bij de andere piloten aankomt.",

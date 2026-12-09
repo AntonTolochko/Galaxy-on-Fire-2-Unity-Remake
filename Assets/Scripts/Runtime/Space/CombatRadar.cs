@@ -193,7 +193,7 @@ namespace GoF2Remake.Flight
                 tractorLockMs = tractor.Attr(24);
                 tractorMode = tractor.Attr(23);
                 tractorTargets = TractorTargets(tractor);
-                tractorRangeUnits = tractor.Attr(TractorRangeAttr, (int)DefaultTractorRangeUnits);
+                tractorRangeUnits = TractorRangeUnits(tractor);
                 tractorNoLock = tractor.Attr(TractorNoLockAttr) == 1;
                 beamColor = BeamColor(tractor);
             }
@@ -217,6 +217,10 @@ namespace GoF2Remake.Flight
         /// <summary>The tractor beam's crate count (attr 122, 1..MaxTractorTargets; 1 = the original's one beam).</summary>
         public static int TractorTargets(ItemData tractor) =>
             tractor == null ? 0 : Mathf.Clamp(tractor.Attr(TractorTargetsAttr, 1), 1, MaxTractorTargets);
+
+        static int TractorRangeUnits(ItemData tractor) => tractor.Attr(TractorRangeAttr, (int)DefaultTractorRangeUnits);
+
+        public static float TractorRangeMeters(ItemData tractor) => Mathf.Abs(TractorRangeUnits(tractor) * M);
 
         /// <summary>The beam's colour (attr 136, items.json "tractorColor"), null = its texture's own.</summary>
         public static Color? BeamColor(ItemData tractor)

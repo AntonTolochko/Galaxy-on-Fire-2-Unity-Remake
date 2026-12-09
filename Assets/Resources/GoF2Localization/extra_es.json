@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "Número de haces",
+  "statTractorAutoRange": "Alcance de recogida automática",
   "sectionSoundVoice": "Chat de voz",
   "voiceChatVolumeHelp": "Lo alto que suenan las voces de los demás pilotos.",
   "voiceMicVolumeHelp": "Lo alto que llega tu propia voz a los demás pilotos.",

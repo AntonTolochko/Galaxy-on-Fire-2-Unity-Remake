@@ -1,4 +1,6 @@
 {
+  "statTractorCount": "عدد الحزم",
+  "statTractorAutoRange": "مدى الجمع التلقائي",
   "sectionSoundVoice": "الدردشة الصوتية",
   "voiceChatVolumeHelp": "مدى ارتفاع أصوات الطيارين الآخرين.",
   "voiceMicVolumeHelp": "مدى ارتفاع صوتك كما يصل إلى الطيارين الآخرين.",
