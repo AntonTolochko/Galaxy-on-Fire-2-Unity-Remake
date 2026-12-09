@@ -213,6 +213,7 @@ namespace GoF2Remake.UI
                     rows.Add((Localization.Extra("statTractorAutoRange", "Auto-collect range"), $"{range:0.##} m"));
                 }
                 else rows.Add((T(151), "∞"));
+                rows.Add((Localization.Extra("statTractorPullSpeed", "Pull speed"), $"{Flight.CombatRadar.TractorPullSpeed(it)} m/s"));
             }
             if (it.categoryId == 19)
                 rows.Add((Localization.Extra("statCoreYield", "Core yield"), it.CoreYield.ToString()));

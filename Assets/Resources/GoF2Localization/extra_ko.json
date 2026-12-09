@@ -1,4 +1,5 @@
 {
+  "statTractorPullSpeed": "견인 속도",
   "statTractorCount": "빔 개수",
   "statTractorAutoRange": "자동 수거 범위",
   "sectionSoundVoice": "음성 채팅",

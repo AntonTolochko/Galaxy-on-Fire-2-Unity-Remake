@@ -1,4 +1,5 @@
 {
+  "statTractorPullSpeed": "Скорость притягивания",
   "statTractorCount": "Число лучей",
   "statTractorAutoRange": "Дальность автосбора",
   "sectionSoundVoice": "Голосовой чат",

@@ -72,10 +72,11 @@ namespace GoF2Remake.Flight
     public class CombatRadar : MonoBehaviour
     {
         static float CrosshairDistanceMeters => Modding.ModShipView.CrosshairMeters;   // 22000 units; a mod ship's own
-        const float M = 0.05f, PullSpeed = 10f, CaptureUnits = 400f, SalvageRingDelay = 500f;
+        const float M = 0.05f, CaptureUnits = 400f, SalvageRingDelay = 500f;
         /// <summary>Remake-only tractor beam attributes (Modding.ItemStats "tractorTargets" / "tractorRange").</summary>
         public const int TractorTargetsAttr = 122, TractorRangeAttr = 123, MaxTractorTargets = 8, TractorColorAttr = 136, TractorNoLockAttr = 137;
         public const float DefaultTractorRangeUnits = 30000f;
+        public const int TractorPullSpeedAttr = 205, DefaultTractorPullSpeed = 500;
 
         public bool HasScanner { get; private set; }
         /// <summary>Remake mods: the scanner names a locked ship's hull on the plate (attr 140 "scanShip").</summary>
@@ -142,6 +143,7 @@ namespace GoF2Remake.Flight
         readonly System.Collections.Generic.List<Pull> extra = new System.Collections.Generic.List<Pull>();
         int tractorTargets = 1;
         float tractorRangeUnits = DefaultTractorRangeUnits;
+        int tractorPullSpeed = DefaultTractorPullSpeed;
         bool tractorNoLock;
         Color? beamColor;
         /// <summary>The crates the extra beams pull now (tractorTargets).</summary>
@@ -194,6 +196,7 @@ namespace GoF2Remake.Flight
                 tractorMode = tractor.Attr(23);
                 tractorTargets = TractorTargets(tractor);
                 tractorRangeUnits = TractorRangeUnits(tractor);
+                tractorPullSpeed = TractorPullSpeed(tractor);
                 tractorNoLock = tractor.Attr(TractorNoLockAttr) == 1;
                 beamColor = BeamColor(tractor);
             }
@@ -217,6 +220,10 @@ namespace GoF2Remake.Flight
         /// <summary>The tractor beam's crate count (attr 122, 1..MaxTractorTargets; 1 = the original's one beam).</summary>
         public static int TractorTargets(ItemData tractor) =>
             tractor == null ? 0 : Mathf.Clamp(tractor.Attr(TractorTargetsAttr, 1), 1, MaxTractorTargets);
+
+        /// <summary>Cargo pull speed in metres per second, shared by the main beam and all automatic beams.</summary>
+        public static int TractorPullSpeed(ItemData tractor) =>
+            Mathf.Max(1, tractor.Attr(TractorPullSpeedAttr, DefaultTractorPullSpeed));
 
         static int TractorRangeUnits(ItemData tractor) => tractor.Attr(TractorRangeAttr, (int)DefaultTractorRangeUnits);
 
@@ -649,14 +656,14 @@ namespace GoF2Remake.Flight
             else if (!on && beamLoop.isPlaying) beamLoop.Stop();
         }
 
-        /// <summary>TractorBeam::update's pull: the crate toward the ship at 10 u/ms, the beam from the ship to it; true once it
+        /// <summary>TractorBeam::update's pull: the crate toward the ship at the beam's pull speed; true once it
         /// is within the capture distance (400 units).</summary>
         bool PullIn(Crate crate, Transform beamTransform, float dtMs)
         {
             var to = transform.position - crate.transform.position;
             float dist = to.magnitude;
             if (dist / M < CaptureUnits) return true;
-            crate.transform.position += to / dist * Mathf.Min(dist, PullSpeed * dtMs * M);
+            crate.transform.position += to / dist * Mathf.Min(dist, tractorPullSpeed * (dtMs / 1000f));
             if (beamTransform != null)
             {
                 beamTransform.gameObject.SetActive(true);
