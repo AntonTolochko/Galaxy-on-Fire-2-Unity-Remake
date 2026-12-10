@@ -1,7 +1,6 @@
 {
   "statTractorPullSpeed": "Скорость притягивания",
   "statTractorCount": "Число лучей",
-  "statTractorAutoRange": "Дальность автосбора",
   "sectionSoundVoice": "Голосовой чат",
   "voiceChatVolumeHelp": "Насколько громко звучат голоса других пилотов.",
   "voiceMicVolumeHelp": "Насколько громко ваш голос слышат другие пилоты.",

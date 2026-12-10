@@ -30,7 +30,9 @@ namespace GoF2Remake.Tests
             Assert.Contains((Localization.Extra("statTractorPullSpeed", "Pull speed"), "500 m/s"), rows);
         }
 
-        [TestCase(8, 0, 0, "8", "1500 m")]
+        [TestCase(8, 0, -1, "8", "1500 m")]
+        [TestCase(8, 0, 0, "8", "∞")]
+        [TestCase(1, 0, 50000, "1", "2500 m")]
         [TestCase(20, 0, 50000, "8", "2500 m")]
         [TestCase(1, 1, 50000, "1", "2500 m")]
         public void AutomaticTractorsShowEffectiveBeamCountAndPickupRange(int count, int noLock, int range,
@@ -39,12 +41,12 @@ namespace GoF2Remake.Tests
             var item = new ItemData
             {
                 categoryId = 13,
-                attrKeys = range > 0 ? new[] { 122, 137, 123 } : new[] { 122, 137 },
-                attrValues = range > 0 ? new[] { count, noLock, range } : new[] { count, noLock },
+                attrKeys = range >= 0 ? new[] { 122, 137, 123 } : new[] { 122, 137 },
+                attrValues = range >= 0 ? new[] { count, noLock, range } : new[] { count, noLock },
             };
             var rows = ItemInfo.ItemStats(item);
             Assert.Contains((Localization.Extra("statTractorCount", "Beam count"), expectedCount), rows);
-            Assert.Contains((Localization.Extra("statTractorAutoRange", "Auto-collect range"), expectedRange), rows);
+            Assert.Contains((Localization.Get(151), expectedRange), rows);
         }
 
         [TestCase(750, "750 m/s")]

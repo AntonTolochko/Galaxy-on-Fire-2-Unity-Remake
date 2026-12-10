@@ -207,12 +207,8 @@ namespace GoF2Remake.UI
             {
                 int count = Flight.CombatRadar.TractorTargets(it);
                 rows.Add((Localization.Extra("statTractorCount", "Beam count"), count.ToString()));
-                if (count > 1 || it.Attr(Flight.CombatRadar.TractorNoLockAttr) == 1)
-                {
-                    float range = Flight.CombatRadar.TractorRangeMeters(it);
-                    rows.Add((Localization.Extra("statTractorAutoRange", "Auto-collect range"), $"{range:0.##} m"));
-                }
-                else rows.Add((T(151), "∞"));
+                float range = Flight.CombatRadar.TractorRangeMeters(it);
+                rows.Add((T(151), range > 0f ? $"{range:0.##} m" : "∞"));
                 rows.Add((Localization.Extra("statTractorPullSpeed", "Pull speed"), $"{Flight.CombatRadar.TractorPullSpeed(it)} m/s"));
             }
             if (it.categoryId == 19)
