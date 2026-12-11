@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "화물이 너무 멀리 있습니다.",
+  "statTractorUnlimited": "무제한",
   "statTractorPullSpeed": "견인 속도",
   "statTractorCount": "빔 개수",
   "sectionSoundVoice": "음성 채팅",

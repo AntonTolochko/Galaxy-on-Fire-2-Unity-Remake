@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "货物距离太远。",
+  "statTractorUnlimited": "无限",
   "statTractorPullSpeed": "牵引速度",
   "statTractorCount": "光束数量",
   "sectionSoundVoice": "语音聊天",

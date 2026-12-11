@@ -717,7 +717,7 @@ costs twice the Khador Drive's cells (the Khador Drive shows 1).
 
 ### Multi-grab tractor beams
 
-Item details show **Beam count** and **Range**. Range applies when any beam acquires cargo through manual salvage, automatic collection, or salvage from a disabled ship. With a range of ∞, acquisition has no distance cap. Existing targeting rules still apply. An acquired container can finish its pull outside the radius. **Pull speed** is the speed of a container after capture by the beam, in m/s.
+Item details show **Beam count** and **Range**. Range applies when any beam acquires cargo through manual salvage, automatic collection, or salvage from a disabled ship. A range of **Unlimited** removes the acquisition distance cap. A manual-only beam reports **Cargo is too far.** once when its scan cannot acquire a crate beyond its range. AB-3 and AB-4 silently skip distant crates, as do additional beams. Existing targeting rules still apply. An acquired container can finish its pull outside the radius. **Pull speed** is the speed of a container after capture by the beam, in m/s.
 
 A tractor beam (an item based on one of the tractor beams, 68 to 70 or 194) with `"tractorTargets": 2` or more pulls that
 many containers at once. The first beam works as always: the scanner's salvage lock on a container in the crosshair (or a

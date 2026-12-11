@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "Ładunek jest zbyt daleko.",
+  "statTractorUnlimited": "Nieograniczony",
   "statTractorPullSpeed": "Prędkość przyciągania",
   "statTractorCount": "Liczba wiązek",
   "sectionSoundVoice": "Czat głosowy",

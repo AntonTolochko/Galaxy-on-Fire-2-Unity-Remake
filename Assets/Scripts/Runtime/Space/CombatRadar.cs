@@ -133,7 +133,7 @@ namespace GoF2Remake.Flight
         bool noTractorShown;
         // Remake (#45, like Mining's "No drill installed."): salvage refused for want of a tractor beam; ignored until it leaves
         // the crosshair box.
-        Crate refusedCrate;
+        Crate refusedCrate, warnedDistantCrate;
         Target refusedSteal;
         Transform beam;
         GameObject beamPrefab;
@@ -258,9 +258,10 @@ namespace GoF2Remake.Flight
             projection.Dispose();
         }
 
-        void Update()
+        void Update() => UpdateRadar(Time.deltaTime * 1000f);
+
+        void UpdateRadar(float dtMs)
         {
-            float dtMs = Time.deltaTime * 1000f;
             // KIPlayer::isDying / isDead clear the ship lock (+4); a jumper flying off (KIPlayer::setDead) counts too: the
             // remake only switches it off, hull intact, and its "<race> 100%" plate stayed with no ship (#28).
             // Remake: a ship gone off the lock (another player cloaking, a hidden proxy) loses a lock already held too; the
@@ -278,7 +279,7 @@ namespace GoF2Remake.Flight
             UpdateExtraBeams(dtMs, !turretView && health != null && !health.Dead && nav != null && !nav.Jumping,
                              nav != null && !nav.Paused && !nav.Conversation && !nav.MenuOpen && !nav.RadarOff);
             // MGame::OnRender2D: no Radar::draw in a cutscene or the fly-in, so no ship / crate / cloud lock (nor its sound).
-            if (!HasScanner || health == null || health.Dead || nav == null || nav.Paused || nav.Conversation || nav.MenuOpen || turretView || nav.RadarOff) { Candidate = null; CrateCandidate = null; StealCandidate = null; LockFrame = -1; UpdateCloudLock(-1, 0f); Publish(); return; }
+            if (!HasScanner || health == null || health.Dead || nav == null || nav.Paused || nav.Conversation || nav.MenuOpen || turretView || nav.RadarOff) { Candidate = null; CrateCandidate = null; StealCandidate = null; warnedDistantCrate = null; LockFrame = -1; UpdateCloudLock(-1, 0f); Publish(); return; }
             // Radar+0x1ab (AB-4): any crate, wherever it is, even on the autopilot.
             if (tractorMode == 2 && Salvaging == null && !nav.Jumping) AutoSalvage(Camera.main, false);
 
@@ -289,7 +290,7 @@ namespace GoF2Remake.Flight
             bool blocked = nav.Autopilot || nav.Jumping || nav.LandmarkLocked || (Salvaging != null && Settings.OriginalTargetLock)
                            || (mining != null && mining.State != Mining.Phase.Idle);
             Target best = null;
-            Crate bestCrate = null;
+            Crate bestCrate = null, distantCrate = null;
             Target bestSteal = null;
             int bestCloud = -1;
             var cam = Camera.main;
@@ -400,10 +401,20 @@ namespace GoF2Remake.Flight
                     if ((best == null || crateFirst) && bestSteal == null && !tractorNoLock && Salvaging == null)
                     {
                         bestD = float.MaxValue;
+                        float distantDepth = float.MaxValue;
                         for (int i = 0; i < crates.Count; i++)
                         {
                             var cr = crates[i];
-                            if (cr != Salvaging && !cr.pulled && !cr.claimedByOther && WithinTractorRange(cr.transform.position) && Box(crateAt + i, out var pc) && pc.z < bestD) { bestD = pc.z; bestCrate = cr; }
+                            if (cr == Salvaging || cr.pulled || cr.claimedByOther || !Box(crateAt + i, out var pc)) continue;
+                            if (WithinTractorRange(cr.transform.position))
+                            {
+                                if (pc.z < bestD) { bestD = pc.z; bestCrate = cr; }
+                            }
+                            else if (tractorMode == 0 && pc.z < distantDepth)
+                            {
+                                distantDepth = pc.z;
+                                distantCrate = cr;
+                            }
                         }
                         if (bestCrate != null) best = null;
                     }
@@ -417,6 +428,12 @@ namespace GoF2Remake.Flight
                     }
                 }
             }
+            // An out-of-range manual scan loses its lock immediately, without taking priority over a reachable target.
+            if (bestCrate != null || best != null || bestSteal != null || bestCloud >= 0) distantCrate = null;
+            if (distantCrate != null && distantCrate != warnedDistantCrate)
+                Say(Localization.Extra("tractorCargoTooFar", "Cargo is too far."));
+            warnedDistantCrate = distantCrate;
+
             if (bestCrate != null && bestCrate == refusedCrate) bestCrate = null; else refusedCrate = null;
             if (bestSteal != null && bestSteal == refusedSteal) bestSteal = null; else refusedSteal = null;
             if (best != Candidate || bestCrate != CrateCandidate || bestSteal != StealCandidate)

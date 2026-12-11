@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "Груз слишком далеко.",
+  "statTractorUnlimited": "Без ограничений",
   "statTractorPullSpeed": "Скорость притягивания",
   "statTractorCount": "Число лучей",
   "sectionSoundVoice": "Голосовой чат",

@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "La carga está demasiado lejos.",
+  "statTractorUnlimited": "Ilimitado",
   "statTractorPullSpeed": "Velocidad de atracción",
   "statTractorCount": "Número de haces",
   "sectionSoundVoice": "Chat de voz",

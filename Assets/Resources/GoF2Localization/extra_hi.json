@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "माल बहुत दूर है।",
+  "statTractorUnlimited": "असीमित",
   "statTractorPullSpeed": "खींचने की गति",
   "statTractorCount": "किरणों की संख्या",
   "sectionSoundVoice": "वॉइस चैट",

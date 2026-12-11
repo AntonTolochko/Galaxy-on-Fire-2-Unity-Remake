@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "De vracht is te ver weg.",
+  "statTractorUnlimited": "Onbeperkt",
   "statTractorPullSpeed": "Treksnelheid",
   "statTractorCount": "Aantal stralen",
   "sectionSoundVoice": "Spraakchat",

@@ -1,4 +1,6 @@
 {
+  "tractorCargoTooFar": "貨物が遠すぎます。",
+  "statTractorUnlimited": "無制限",
   "statTractorPullSpeed": "牽引速度",
   "statTractorCount": "ビーム数",
   "sectionSoundVoice": "ボイスチャット",

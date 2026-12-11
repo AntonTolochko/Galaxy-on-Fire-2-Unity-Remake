@@ -26,12 +26,12 @@ namespace GoF2Remake.Tests
         {
             var rows = ItemInfo.ItemStats(Db.Item(item));
             Assert.Contains((Localization.Extra("statTractorCount", "Beam count"), "1"), rows);
-            Assert.Contains((Localization.Get(151), "∞"), rows);
+            Assert.Contains((Localization.Get(151), Localization.Extra("statTractorUnlimited", "Unlimited")), rows);
             Assert.Contains((Localization.Extra("statTractorPullSpeed", "Pull speed"), "500 m/s"), rows);
         }
 
         [TestCase(8, 0, -1, "8", "1500 m")]
-        [TestCase(8, 0, 0, "8", "∞")]
+        [TestCase(8, 0, 0, "8", "Unlimited")]
         [TestCase(1, 0, 50000, "1", "2500 m")]
         [TestCase(20, 0, 50000, "8", "2500 m")]
         [TestCase(1, 1, 50000, "1", "2500 m")]
@@ -46,7 +46,7 @@ namespace GoF2Remake.Tests
             };
             var rows = ItemInfo.ItemStats(item);
             Assert.Contains((Localization.Extra("statTractorCount", "Beam count"), expectedCount), rows);
-            Assert.Contains((Localization.Get(151), expectedRange), rows);
+            Assert.Contains((Localization.Get(151), expectedRange == "Unlimited" ? Localization.Extra("statTractorUnlimited", "Unlimited") : expectedRange), rows);
         }
 
         [TestCase(750, "750 m/s")]
