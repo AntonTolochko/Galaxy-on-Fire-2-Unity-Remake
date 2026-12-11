@@ -18,16 +18,41 @@ namespace GoF2Remake.Tests
             Assert.AreEqual(targetingRange, Db.Item(item).Attr(53));
         }
 
-        [TestCase(68)]
-        [TestCase(69)]
-        [TestCase(70)]
-        [TestCase(194)]
-        public void StandardTractorsShowOneBeamWithoutATractorRangeLimit(int item)
+        [TestCase(68, 5000, 500)]
+        [TestCase(69, 5000, 500)]
+        [TestCase(70, 10000, 1000)]
+        [TestCase(194, 10000, 1000)]
+        public void StockTractorsUseTheirOwnRangeAndSpeedInBothEconomies(int item, int range, int speed)
         {
-            var rows = ItemInfo.ItemStats(Db.Item(item));
-            Assert.Contains((Localization.Extra("statTractorCount", "Beam count"), "1"), rows);
-            Assert.Contains((Localization.Get(151), Localization.Extra("statTractorUnlimited", "Unlimited")), rows);
-            Assert.Contains((Localization.Extra("statTractorPullSpeed", "Pull speed"), "500 m/s"), rows);
+            var previous = Session.Economy;
+            try
+            {
+                foreach (var economy in new[] { Economy.Default, Economy.Android })
+                {
+                    Session.Economy = economy;
+                    var tractor = Database.Load().Item(item);
+                    var rows = ItemInfo.ItemStats(tractor);
+                    Assert.AreEqual(range, Flight.CombatRadar.TractorRangeMeters(tractor));
+                    Assert.AreEqual(speed, Flight.CombatRadar.TractorPullSpeed(tractor));
+                    Assert.Contains((Localization.Extra("statTractorCount", "Beam count"), "1"), rows);
+                    Assert.Contains((Localization.Get(151), $"{range} m"), rows);
+                    Assert.Contains((Localization.Extra("statTractorPullSpeed", "Pull speed"), $"{speed} m/s"), rows);
+                }
+            }
+            finally { Session.Economy = previous; }
+        }
+
+        [Test]
+        public void ModOverridesTakePriorityOverStockTractorDefaults()
+        {
+            var octopus = new ItemData
+            {
+                index = 194, categoryId = 13,
+                attrKeys = new[] { 123, Flight.CombatRadar.TractorPullSpeedAttr },
+                attrValues = new[] { 0, 650 },
+            };
+            Assert.AreEqual(0, Flight.CombatRadar.TractorRangeMeters(octopus));
+            Assert.AreEqual(650, Flight.CombatRadar.TractorPullSpeed(octopus));
         }
 
         [TestCase(8, 0, -1, "8", "1500 m")]
