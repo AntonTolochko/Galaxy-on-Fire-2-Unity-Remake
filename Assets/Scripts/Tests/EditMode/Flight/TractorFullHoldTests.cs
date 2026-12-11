@@ -24,7 +24,12 @@ namespace GoF2Remake.Tests
         [TearDown]
         public void CleanUp()
         {
-            foreach (var go in made) if (go != null) Object.DestroyImmediate(go);
+            foreach (var go in made)
+            {
+                if (go == null) continue;
+                if (go.TryGetComponent<Crate>(out var crate)) Crate.All.Remove(crate);
+                Object.DestroyImmediate(go);
+            }
             made.Clear();
         }
 
@@ -72,7 +77,7 @@ namespace GoF2Remake.Tests
             made.Add(view);
             view.tag = "MainCamera";
             view.transform.position = Vector3.back * 10f;
-            view.AddComponent<Camera>().pixelRect = new Rect(0f, 0f, 800f, 600f);
+            view.AddComponent<Camera>();
             return radar;
         }
 
@@ -81,6 +86,8 @@ namespace GoF2Remake.Tests
             var crate = PulledCrate(CargoItem(db), 1);
             crate.pulled = false;
             crate.transform.position = Vector3.forward * distance;
+            // EditMode does not run Crate.OnEnable.
+            if (!Crate.All.Contains(crate)) Crate.All.Add(crate);
             return crate;
         }
 
